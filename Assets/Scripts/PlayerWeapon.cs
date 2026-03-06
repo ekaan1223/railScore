@@ -24,6 +24,7 @@ public class PlayerWeapon : MonoBehaviour
         ProcessFire();
         MoveCrosshair();
         MoveTargetPoint();
+        AimFire();
     }
 
     void OnFire(InputValue value) //1
@@ -52,13 +53,26 @@ public class PlayerWeapon : MonoBehaviour
 
     void MoveCrosshair() //12
     {
-        crosshair.position = Input.mousePosition; //14
-
+        crosshair.position = Input.mousePosition; //13
     }
 
     void MoveTargetPoint() //16
     {
         Vector3 targetPointPosition = new Vector3(Input.mousePosition.x,Input.mousePosition.y,targetDistance); //17
         targetPoint.position = Camera.main.ScreenToWorldPoint(targetPointPosition); //18
+    }
+
+    //To aim to the target point
+    void AimFire()
+    {
+        //We are pointing lasers to the target point..So we need to access each laser
+        foreach(GameObject laser in lasers)
+        {
+            Vector3 fireDirection = targetPoint.position - this.transform.position; //Creating a vector for fire direction
+            //if we dont want to use laser transformation we can use ship transform position. It is logical to use ship's transformation.
+            //Vector3 fireDirection = targetPoint.position - this.transform.position; //this keyword means the gameobject the script attached..
+            Quaternion rotationToTarget = Quaternion.LookRotation(fireDirection); //Creating a rotation for fire direction vector
+            laser.transform.rotation = rotationToTarget; //Assigning each laser the rotation factor.
+        }
     }
 }
